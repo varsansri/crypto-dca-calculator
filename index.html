@@ -25,6 +25,19 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is dollar cost averaging in crypto?","acceptedAnswer":{"@type":"Answer","text":"Dollar cost averaging (DCA) in crypto means buying a fixed dollar amount of a cryptocurrency at regular intervals (weekly, bi-weekly, or monthly) regardless of price. Over time, this strategy lowers your average buy price during downturns and reduces the impact of market volatility compared to lump-sum investing."}},
+    {"@type":"Question","name":"Does DCA work for Bitcoin and crypto?","acceptedAnswer":{"@type":"Answer","text":"Yes — DCA is widely considered one of the best strategies for crypto investing, especially for Bitcoin and Ethereum. Historical data shows that DCA into Bitcoin over any 4-year period has produced positive returns. It removes the emotion from timing the market and builds position consistently."}},
+    {"@type":"Question","name":"How often should I DCA into Bitcoin?","acceptedAnswer":{"@type":"Answer","text":"Weekly DCA into Bitcoin typically produces the lowest average buy price over time because you buy at more price points. Monthly DCA is more manageable for most people. The exact frequency matters less than consistency — committing to a plan and sticking to it through bear markets."}},
+    {"@type":"Question","name":"How do I calculate my crypto DCA profit?","acceptedAnswer":{"@type":"Answer","text":"DCA profit = (Total Coins × Current Price) − Total Amount Invested. Total coins = Total Invested ÷ Average Buy Price. This calculator computes all of this automatically and shows your break-even price, P&L percentage, and projected value at your price target."}},
+    {"@type":"Question","name":"What is a good DCA amount for crypto beginners?","acceptedAnswer":{"@type":"Answer","text":"Start with an amount you can afford to lose entirely — typically $25–100 per week or per month. The key rule is to never invest money you need for living expenses. As your income grows, increase your DCA amount. Consistency over years matters more than the starting amount."}}
+  ]
+}
+</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -195,6 +208,18 @@ select{
 }
 footer{text-align:center;padding:12px;font-size:11px;color:var(--text-muted);opacity:.7}
 footer a{color:var(--accent);text-decoration:none}
+.faq-section{margin-top:8px;margin-bottom:4px}
+.faq-title{font-size:14px;font-weight:700;color:var(--text-muted);margin-bottom:12px;padding:0 2px}
+.faq-list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-item summary{padding:12px 16px;font-size:13px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;-webkit-tap-highlight-color:transparent}
+.faq-item summary::after{content:'›';font-size:18px;color:var(--accent);transition:transform .2s;flex-shrink:0;margin-left:8px}
+.faq-item[open] summary::after{transform:rotate(90deg)}
+.faq-item p{padding:0 16px 12px;font-size:12px;color:var(--text-muted);line-height:1.6}
+.seo-text{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.seo-text h2{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.seo-text p{font-size:12px;color:var(--text-muted);line-height:1.65;margin-bottom:10px}
+.seo-text p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -361,7 +386,39 @@ footer a{color:var(--accent);text-decoration:none}
 
   </div>
 
-  <footer>Free crypto tools by <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener">Maxi D Bobby Signals</a> · Not financial advice</footer>
+  <section class="faq-section">
+    <h2 class="faq-title">Crypto DCA Calculator — Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What is dollar cost averaging (DCA) in crypto?</summary>
+        <p>DCA means buying a fixed dollar amount of crypto at regular intervals regardless of price. It lowers your average cost over time by buying more coins when prices are low, and fewer when high. It's the most proven beginner strategy for building a crypto position.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does DCA work for Bitcoin and crypto?</summary>
+        <p>Yes. Historical data shows DCA into Bitcoin over any 4+ year period produced positive returns. It removes emotional decision-making, reduces the impact of volatility, and consistently builds position — even during bear markets.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How often should I DCA into Bitcoin?</summary>
+        <p>Weekly produces the lowest average cost since you capture more price points. Monthly is more manageable for most people. Frequency matters less than consistency — stick to your plan through bear markets for the strategy to work.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I calculate my crypto DCA break-even price?</summary>
+        <p>Break-even price = Total Amount Invested ÷ Total Coins Held. This is your average buy price. As long as the current price stays above this, you're in profit. This calculator shows your exact break-even automatically.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is a good DCA amount for crypto beginners?</summary>
+        <p>Start with $25–100 per week or month — only money you could afford to lose entirely. Increase amounts as your income grows. The compounding effect means starting small consistently beats starting large and stopping.</p>
+      </details>
+    </div>
+    <div class="seo-text">
+      <h2>Crypto DCA Calculator — Track Your Dollar Cost Averaging Profit</h2>
+      <p>Dollar cost averaging is the most battle-tested strategy for building a crypto portfolio over time. Instead of trying to time the market perfectly (which even professional traders rarely achieve), DCA spreads your purchases across time, automatically lowering your average buy price during downturns.</p>
+      <p>This crypto DCA calculator shows your complete portfolio picture: how much you've invested in total, how many coins you've accumulated, your current portfolio value, profit or loss in dollars and percentage, and your exact break-even price. You can also enter a price target to see your potential profit if your coin reaches that level.</p>
+      <p>The calculator supports Bitcoin (BTC), Ethereum (ETH), Solana (SOL), BNB, XRP, Cardano (ADA), Dogecoin, Avalanche, Chainlink, and any other cryptocurrency. Use it monthly to track your DCA performance and stay motivated through market cycles.</p>
+    </div>
+  </section>
+
+  <footer>Free tools by <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener">DTB Academy</a> · Not financial advice</footer>
 </div>
 
 <div class="sticky">
