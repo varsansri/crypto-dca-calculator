@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Crypto DCA Calculator — Track Profit on Dollar Cost Averaging</title>
+<meta name="description" content="Calculate your total profit on your crypto DCA strategy. Enter weekly buy amount, average price, and current price to see total invested, coins held, and P&L instantly.">
+<meta name="keywords" content="crypto DCA calculator, bitcoin DCA calculator profit, dollar cost averaging calculator crypto, DCA profit calculator, crypto investment tracker, how much profit DCA bitcoin, ethereum DCA calculator">
+<link rel="canonical" href="https://varsansri.github.io/crypto-dca-calculator/">
+<meta property="og:title" content="Crypto DCA Calculator — See Your Dollar Cost Averaging Profit">
+<meta property="og:description" content="Track your DCA strategy. See total invested, coins accumulated, current value, and P&L. Free, instant, no signup.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crypto DCA Calculator">
+<meta name="twitter:description" content="Track your crypto DCA profit. Free calculator for Bitcoin, ETH, and any crypto.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto DCA Calculator",
+  "description": "Calculate profit and loss on a crypto dollar-cost averaging strategy. Shows total invested, coins accumulated, current value, P&L, and break-even price.",
+  "url": "https://varsansri.github.io/crypto-dca-calculator/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --surface:#111118;
+  --surface2:#181820;
+  --accent:#a855f7;
+  --accent-dim:rgba(168,85,247,0.09);
+  --accent-border:rgba(168,85,247,0.28);
+  --text:#efefef;
+  --text-muted:#6b6b80;
+  --border:rgba(255,255,255,0.07);
+  --green:#00e87a;
+  --green-dim:rgba(0,232,122,0.10);
+  --yellow:#ffd93d;
+  --yellow-dim:rgba(255,217,61,0.10);
+  --red:#ff4d4d;
+  --red-dim:rgba(255,77,77,0.10);
+  --radius:14px;
+  --ease:0.2s ease;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;padding-bottom:76px;line-height:1.5;
+}
+.wrap{max-width:500px;margin:0 auto;padding:16px 14px 32px}
+
+.header{text-align:center;padding:22px 0 18px}
+.badge{
+  display:inline-block;background:var(--accent-dim);border:1px solid var(--accent-border);
+  color:var(--accent);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 14px;border-radius:20px;margin-bottom:14px;
+}
+h1{font-size:clamp(20px,5.5vw,28px);font-weight:800;line-height:1.25;margin-bottom:8px}
+h1 .hl{color:var(--accent)}
+.tagline{color:var(--text-muted);font-size:13px;max-width:310px;margin:0 auto}
+h2{font-size:13px;color:var(--text-muted);font-weight:400;margin-top:4px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.card-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px}
+
+.ig{margin-bottom:14px}
+.il{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:6px}
+.il .hint{opacity:.6;font-size:11px}
+.ir{display:flex;gap:8px;align-items:center}
+.prefix{
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:10px 12px;font-size:12px;color:var(--text-muted);flex-shrink:0;min-width:34px;text-align:center;
+}
+input[type=number],select{
+  width:100%;background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);font-size:15px;
+  padding:10px 14px;outline:none;
+  transition:border-color var(--ease),box-shadow var(--ease);
+  -webkit-appearance:none;appearance:none;
+}
+input[type=number]:focus,select:focus{border-color:var(--accent-border);box-shadow:0 0 0 3px var(--accent-dim)}
+input[type=number]::-webkit-inner-spin-button{opacity:1}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23666'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;
+}
+.divider{border:none;border-top:1px solid var(--border);margin:6px 0 16px}
+.optional-label{font-size:11px;color:var(--text-muted);opacity:.5;font-style:italic;margin-left:4px}
+
+.calc-btn{
+  width:100%;background:var(--accent);color:#fff;font-size:15px;font-weight:800;
+  padding:14px;border:none;border-radius:var(--radius);cursor:pointer;
+  transition:opacity var(--ease),transform var(--ease);-webkit-tap-highlight-color:transparent;
+}
+.calc-btn:active{opacity:.85;transform:scale(.98)}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s ease}
+.field-error{border-color:#ff4d4d!important}
+.results{display:none}
+.results.show{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── P&L Hero ── */
+.result-main{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+
+.pnl-hero{
+  text-align:center;padding:16px 0 20px;
+  border-bottom:1px solid var(--border);margin-bottom:18px;
+}
+.ph-label{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.ph-pnl{font-size:48px;font-weight:900;line-height:1;letter-spacing:-2px}
+.ph-pnl.profit{color:var(--green)}
+.ph-pnl.loss{color:var(--red)}
+.ph-pnl.flat{color:var(--yellow)}
+.ph-pct{font-size:18px;font-weight:700;margin-top:4px;margin-bottom:8px}
+.ph-pct.profit{color:var(--green)}
+.ph-pct.loss{color:var(--red)}
+.status-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 16px;border-radius:20px;font-size:12px;font-weight:700;
+}
+.sb-profit{background:var(--green-dim);border:1px solid var(--green);color:var(--green)}
+.sb-loss{background:var(--red-dim);border:1px solid var(--red);color:var(--red)}
+.sb-flat{background:var(--yellow-dim);border:1px solid var(--yellow);color:var(--yellow)}
+
+/* ── Stats grid ── */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--surface2);border-radius:10px;padding:12px}
+.stat .sl{font-size:10px;color:var(--text-muted);margin-bottom:4px;letter-spacing:.5px}
+.stat .sv{font-size:16px;font-weight:700}
+
+/* ── Target scenario ── */
+.target-section{
+  background:var(--accent-dim);border:1px solid var(--accent-border);
+  border-radius:10px;padding:14px;margin-bottom:0;
+}
+.ts-title{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ts-item .tsl{font-size:10px;color:var(--text-muted);margin-bottom:3px}
+.ts-item .tsv{font-size:15px;font-weight:700;color:var(--accent)}
+.target-hidden{display:none}
+
+/* ── DCA insight box ── */
+.insight{
+  background:var(--surface2);border-radius:8px;padding:12px 14px;
+  font-size:12px;color:var(--text-muted);line-height:1.6;margin-top:14px;
+}
+.insight span{color:var(--accent);font-weight:700}
+
+.tg-cta{
+  background:linear-gradient(135deg,rgba(168,85,247,.07),rgba(168,85,247,.01));
+  border:1px solid var(--accent-border);border-radius:var(--radius);padding:18px;margin-bottom:12px;
+}
+.tg-title{font-size:14px;font-weight:700;margin-bottom:6px}
+.tg-body{font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:14px}
+.tg-body strong{color:var(--accent)}
+.tg-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:#fff;font-weight:800;font-size:13px;
+  padding:12px 20px;border-radius:9px;text-decoration:none;
+  transition:opacity var(--ease);-webkit-tap-highlight-color:transparent;
+}
+.tg-btn:active{opacity:.85}
+
+.share-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.share-label{font-size:10px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.share-btns{display:flex;gap:8px}
+.sbb{
+  flex:1;padding:10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface2);color:var(--text);
+  transition:all var(--ease);text-align:center;-webkit-tap-highlight-color:transparent;
+}
+.sbb.wa{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.25);color:#25d366}
+.sbb.cp{color:var(--accent);border-color:var(--accent-border)}
+.sbb:active{transform:scale(.97)}
+
+.sticky{
+  position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,15,.96);
+  border-top:1px solid var(--accent-border);padding:10px 16px;
+  display:flex;align-items:center;gap:12px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:200;
+}
+.sticky .st{font-size:11px;color:var(--text-muted);flex:1;line-height:1.4}
+.sticky .st strong{color:var(--accent);font-size:12px;display:block}
+.sticky-btn{
+  background:var(--accent);color:#fff;font-weight:800;font-size:11px;
+  padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+footer{text-align:center;padding:12px;font-size:11px;color:var(--text-muted);opacity:.7}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div class="badge">Crypto Tool</div>
+    <h1>Crypto <span class="hl">DCA Calculator</span></h1>
+    <h2>How much profit have I made dollar-cost averaging crypto?</h2>
+    <p class="tagline">Track your DCA strategy. See total invested, coins held, current value, and total P&L.</p>
+  </header>
+
+  <div class="card">
+    <div class="card-label">Your DCA Strategy</div>
+
+    <div class="ig">
+      <div class="il"><span>Coin / Crypto</span><span class="hint">for your records</span></div>
+      <select id="coinSelect">
+        <option value="BTC">Bitcoin (BTC)</option>
+        <option value="ETH">Ethereum (ETH)</option>
+        <option value="SOL">Solana (SOL)</option>
+        <option value="BNB">BNB</option>
+        <option value="XRP">XRP</option>
+        <option value="ADA">Cardano (ADA)</option>
+        <option value="DOGE">Dogecoin (DOGE)</option>
+        <option value="AVAX">Avalanche (AVAX)</option>
+        <option value="LINK">Chainlink (LINK)</option>
+        <option value="OTHER">Other</option>
+      </select>
+    </div>
+
+    <div class="ig">
+      <div class="il"><span>Amount Per Buy</span><span class="hint">fixed amount each time</span></div>
+      <div class="ir">
+        <div class="prefix">$</div>
+        <input type="number" id="buyAmount" placeholder="e.g. 50" min="1" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="ig">
+      <div class="il"><span>Buy Frequency</span></div>
+      <select id="frequency">
+        <option value="52">Weekly</option>
+        <option value="26">Bi-Weekly</option>
+        <option value="12" selected>Monthly</option>
+        <option value="4">Quarterly</option>
+      </select>
+    </div>
+
+    <div class="ig">
+      <div class="il"><span>Number of Purchases Made</span><span class="hint">how many times you've bought</span></div>
+      <input type="number" id="numPurchases" placeholder="e.g. 24" min="1" inputmode="decimal">
+    </div>
+
+    <div class="ig">
+      <div class="il"><span>Average Buy Price</span><span class="hint">your avg cost per coin</span></div>
+      <div class="ir">
+        <div class="prefix">$</div>
+        <input type="number" id="avgPrice" placeholder="e.g. 35000" min="0.000001" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="ig">
+      <div class="il"><span>Current Price</span><span class="hint">right now</span></div>
+      <div class="ir">
+        <div class="prefix">$</div>
+        <input type="number" id="currentPrice" placeholder="e.g. 67000" min="0.000001" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="ig">
+      <div class="il"><span>Target Price <span class="optional-label">(optional)</span></span><span class="hint">your price target</span></div>
+      <div class="ir">
+        <div class="prefix">$</div>
+        <input type="number" id="targetPrice" placeholder="e.g. 150000" min="0" inputmode="decimal">
+      </div>
+    </div>
+
+    <hr class="divider">
+    <button class="calc-btn" onclick="calculate()">Calculate My DCA P&L →</button>
+  </div>
+
+  <div class="results" id="results">
+
+    <div class="result-main">
+      <div class="pnl-hero">
+        <div class="ph-label">Total Profit / Loss</div>
+        <div class="ph-pnl profit" id="pnlVal">$0</div>
+        <div class="ph-pct profit" id="pnlPct">+0%</div>
+        <div class="status-badge sb-profit" id="statusBadge">🚀 In Profit</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="sl">Total Invested</div>
+          <div class="sv" id="totalInvested">—</div>
+        </div>
+        <div class="stat">
+          <div class="sl">Current Value</div>
+          <div class="sv" id="currentValue">—</div>
+        </div>
+        <div class="stat">
+          <div class="sl"><span id="coinLabel">BTC</span> Accumulated</div>
+          <div class="sv" id="coinsHeld">—</div>
+        </div>
+        <div class="stat">
+          <div class="sl">Break-even Price</div>
+          <div class="sv" id="breakeven">—</div>
+        </div>
+        <div class="stat">
+          <div class="sl">Avg Gain Per Month</div>
+          <div class="sv" id="avgMonthly">—</div>
+        </div>
+        <div class="stat">
+          <div class="sl">Total Buys Made</div>
+          <div class="sv" id="totalBuys">—</div>
+        </div>
+      </div>
+
+      <div class="target-section target-hidden" id="targetSection">
+        <div class="ts-title">📈 At Your Price Target</div>
+        <div class="ts-grid">
+          <div class="ts-item">
+            <div class="tsl">Portfolio Value</div>
+            <div class="tsv" id="targetValue">—</div>
+          </div>
+          <div class="ts-item">
+            <div class="tsl">Gain from Current</div>
+            <div class="tsv" id="targetGain">—</div>
+          </div>
+          <div class="ts-item">
+            <div class="tsl">Total ROI at Target</div>
+            <div class="tsv" id="targetROI">—</div>
+          </div>
+          <div class="ts-item">
+            <div class="tsl">Profit at Target</div>
+            <div class="tsv" id="targetProfit">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight" id="insightBox"></div>
+    </div>
+
+    <div class="tg-cta">
+      <div class="tg-title">You're DCA-ing. Now time your entries better.</div>
+      <div class="tg-body">
+        Consistent DCA beats panic buying. But <strong>combining DCA with smart entry timing</strong>
+        reduces your average buy price even further. Our Telegram sends
+        <strong>free crypto market analysis</strong> and buy-zone alerts so your DCA lands at better prices.
+      </div>
+      <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener noreferrer" class="tg-btn">
+        🚀 Get Free Crypto Analysis + Alerts →
+      </a>
+    </div>
+
+    <div class="share-card">
+      <div class="share-label">Share this tool</div>
+      <div class="share-btns">
+        <button class="sbb cp" onclick="copyLink(this)">📋 Copy Link</button>
+        <button class="sbb wa" onclick="shareWA()">💬 WhatsApp</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Free crypto tools by <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener">Maxi D Bobby Signals</a> · Not financial advice</footer>
+</div>
+
+<div class="sticky">
+  <div class="st">
+    <strong>🚀 Free Crypto Alerts & Analysis</strong>
+    Join 1,400+ investors in Telegram →
+  </div>
+  <a href="https://t.me/DTB_Academy" target="_blank" rel="noopener noreferrer" class="sticky-btn">Join Free</a>
+</div>
+
+<script>
+function fmtUSD(n){
+  const abs = Math.abs(n);
+  if (abs >= 1000000) return (n < 0 ? '−' : '') + '$' + (abs/1000000).toFixed(3) + 'M';
+  if (abs >= 1000)    return (n < 0 ? '−' : '') + '$' + (abs/1000).toFixed(2) + 'k';
+  return (n < 0 ? '−' : '') + '$' + abs.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtCoins(n, ticker){
+  if (n >= 1)   return n.toFixed(4) + ' ' + ticker;
+  if (n >= 0.01) return n.toFixed(6) + ' ' + ticker;
+  return n.toFixed(8) + ' ' + ticker;
+}
+
+function calculate(){
+  const coin         = document.getElementById('coinSelect').value;
+  const buyAmount    = parseFloat(document.getElementById('buyAmount').value);
+  const numPurchases = parseInt(document.getElementById('numPurchases').value);
+  const avgPrice     = parseFloat(document.getElementById('avgPrice').value);
+  const currentPrice = parseFloat(document.getElementById('currentPrice').value);
+  const targetPrice  = parseFloat(document.getElementById('targetPrice').value) || 0;
+
+  let ok = true;
+  if (!buyAmount    || buyAmount <= 0)    { shake('buyAmount');    ok = false; }
+  if (!numPurchases || numPurchases <= 0) { shake('numPurchases'); ok = false; }
+  if (!avgPrice     || avgPrice <= 0)     { shake('avgPrice');     ok = false; }
+  if (!currentPrice || currentPrice <= 0) { shake('currentPrice'); ok = false; }
+  if (!ok) return;
+
+  const totalInvested  = buyAmount * numPurchases;
+  const coinsHeld      = totalInvested / avgPrice;
+  const currentValue   = coinsHeld * currentPrice;
+  const pnl            = currentValue - totalInvested;
+  const pnlPct         = (pnl / totalInvested) * 100;
+
+  // Frequency factor for months
+  const freq = parseInt(document.getElementById('frequency').value);
+  const totalMonths = numPurchases / (freq / 12);
+  const avgMonthly  = totalMonths > 0 ? pnl / totalMonths : 0;
+
+  // Status
+  let pnlClass, pnlSign, badgeClass, badgeText;
+  if (pnl > 0) {
+    pnlClass = 'profit'; pnlSign = '+'; badgeClass = 'sb-profit'; badgeText = '🚀 In Profit';
+  } else if (pnl < 0) {
+    pnlClass = 'loss';   pnlSign = '';  badgeClass = 'sb-loss';   badgeText = '📉 In Loss';
+  } else {
+    pnlClass = 'flat';   pnlSign = '';  badgeClass = 'sb-flat';   badgeText = '— Break Even';
+  }
+
+  // DOM
+  const pnlEl = document.getElementById('pnlVal');
+  pnlEl.textContent = (pnl >= 0 ? '+' : '') + fmtUSD(pnl);
+  pnlEl.className   = 'ph-pnl ' + pnlClass;
+
+  const pctEl = document.getElementById('pnlPct');
+  pctEl.textContent = (pnlPct >= 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+  pctEl.className   = 'ph-pct ' + pnlClass;
+
+  document.getElementById('statusBadge').textContent = badgeText;
+  document.getElementById('statusBadge').className   = 'status-badge ' + badgeClass;
+
+  document.getElementById('totalInvested').textContent = fmtUSD(totalInvested);
+  document.getElementById('currentValue').textContent  = fmtUSD(currentValue);
+  document.getElementById('coinLabel').textContent     = coin;
+  document.getElementById('coinsHeld').textContent     = fmtCoins(coinsHeld, coin);
+  document.getElementById('breakeven').textContent     = '$' + avgPrice.toLocaleString('en-US', {maximumFractionDigits:2});
+  document.getElementById('avgMonthly').textContent    = (avgMonthly >= 0 ? '+' : '') + fmtUSD(avgMonthly);
+  document.getElementById('totalBuys').textContent     = numPurchases + ' buys';
+
+  // Target scenario
+  const ts = document.getElementById('targetSection');
+  if (targetPrice > 0) {
+    ts.classList.remove('target-hidden');
+    const targetValue  = coinsHeld * targetPrice;
+    const targetProfit = targetValue - totalInvested;
+    const targetROI    = (targetProfit / totalInvested) * 100;
+    const gainFromNow  = ((targetPrice - currentPrice) / currentPrice) * 100;
+
+    document.getElementById('targetValue').textContent  = fmtUSD(targetValue);
+    document.getElementById('targetGain').textContent   = (gainFromNow >= 0 ? '+' : '') + gainFromNow.toFixed(1) + '% from now';
+    document.getElementById('targetROI').textContent    = '+' + targetROI.toFixed(1) + '%';
+    document.getElementById('targetProfit').textContent = '+' + fmtUSD(targetProfit);
+  } else {
+    ts.classList.add('target-hidden');
+  }
+
+  // Insight
+  const pricePct = ((currentPrice - avgPrice) / avgPrice) * 100;
+  let insightText = '';
+  if (pnlPct > 50) {
+    insightText = `Your DCA is working exceptionally well. You're up <span>${pnlPct.toFixed(1)}%</span> with ${numPurchases} consistent buys. The key is to keep buying on dips and not sell early.`;
+  } else if (pnlPct > 0) {
+    insightText = `You're profitable with <span>+${pnlPct.toFixed(1)}%</span> overall. ${coin} is currently <span>${pricePct.toFixed(1)}% above</span> your average buy price of $${avgPrice.toLocaleString()}. Keep stacking.`;
+  } else if (pnlPct > -20) {
+    insightText = `You're <span>${pnlPct.toFixed(1)}%</span> down — but that's normal in a DCA strategy during accumulation. Your break-even is <span>$${avgPrice.toLocaleString()}</span>. Continue buying at these lower prices to reduce your average.`;
+  } else {
+    insightText = `You're down <span>${Math.abs(pnlPct).toFixed(1)}%</span>. This is when DCA shines — buying more now at lower prices aggressively lowers your average cost. Each buy at current price moves your break-even down.`;
+  }
+  document.getElementById('insightBox').innerHTML = insightText;
+
+  // Show
+  const res = document.getElementById('results');
+  res.classList.add('show');
+  setTimeout(() => res.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+
+  // Persist
+  localStorage.setItem('dca_coin', coin);
+  localStorage.setItem('dca_amount', buyAmount);
+  localStorage.setItem('dca_num', numPurchases);
+}
+
+function shake(id){
+  const el = document.getElementById(id);
+  el.classList.add('field-error','shake');
+  setTimeout(()=>el.classList.remove('field-error','shake'), 600);
+}
+
+function copyLink(btn){
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    btn.textContent = '✓ Copied!';
+    btn.style.cssText = 'background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.3);color:#a855f7';
+    setTimeout(()=>{ btn.textContent='📋 Copy Link'; btn.style.cssText=''; }, 2200);
+  });
+}
+
+function shareWA(){
+  const msg = encodeURIComponent('Bro found this free tool — Crypto DCA Calculator. Actually useful: ' + window.location.href + ' 🔥');
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  const c = localStorage.getItem('dca_coin');
+  const a = localStorage.getItem('dca_amount');
+  const n = localStorage.getItem('dca_num');
+  if (c) document.getElementById('coinSelect').value = c;
+  if (a) document.getElementById('buyAmount').value = a;
+  if (n) document.getElementById('numPurchases').value = n;
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+</script>
+</body>
+</html>
